@@ -4,7 +4,7 @@ A fast, free stopwatch, countdown timer and Pomodoro focus timer in your Chrome 
 
 **Website:** [stopwatchtimer.org](https://stopwatchtimer.org/), which has full-screen online timers, a classroom timer, an alarm clock and a world clock.
 
-![StopwatchTimer extension screenshot](store/screenshot-1.png)
+> Install it from source below. The Chrome Web Store listing is coming soon.
 
 ## Features
 
