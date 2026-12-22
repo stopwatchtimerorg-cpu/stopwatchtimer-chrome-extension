@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "StopwatchTimer – Stopwatch, Timer & Pomodoro",
+  "short_name": "StopwatchTimer",
+  "version": "1.0.0",
+  "description": "Stopwatch with laps and CSV export, countdown timer and Pomodoro focus timer that keep running when the popup is closed.",
+  "homepage_url": "https://stopwatchtimer.org/",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "StopwatchTimer",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "alarms", "notifications", "offscreen"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Open StopwatchTimer"
+    }
+  }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>StopwatchTimer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://stopwatchtimer.org/" target="_blank" rel="noopener" title="Open StopwatchTimer.org">
+      <img src="icons/icon32.png" alt="" width="20" height="20">
+      <span>Stopwatch<b>Timer</b></span>
+    </a>
+    <button class="icon-btn" id="openSettings" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="stopwatch">Stopwatch<i class="dot" id="dot-stopwatch"></i></button>
+    <button role="tab" data-tab="timer">Timer<i class="dot" id="dot-timer"></i></button>
+    <button role="tab" data-tab="pomo">Pomodoro<i class="dot" id="dot-pomo"></i></button>
+  </nav>
+
+  <!-- STOPWATCH -->
+  <section class="panel" id="panel-stopwatch">
+    <div class="display" id="swDisplay">00:00.00</div>
+    <div class="sub" id="swSub">Press Space to start · L for lap</div>
+    <div class="controls">
+      <button class="btn primary" id="swStart">Start</button>
+      <button class="btn" id="swLap" disabled>Lap</button>
+      <button class="btn" id="swReset">Reset</button>
+    </div>
+    <div class="laps" id="lapsBox" hidden>
+      <div class="laps-head">
+        <span id="lapCount">Laps</span>
+        <span class="laps-actions">
+          <button class="link" id="copyLaps">Copy</button>
+          <button class="link" id="exportLaps">Export CSV</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Lap</th><th>Total</th></tr></thead>
+        <tbody id="lapRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section class="panel" id="panel-timer" hidden>
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="timerRing"/>
+      </svg>
+      <div class="ring-text">
+        <div class="display small" id="timerDisplay">05:00</div>
+        <div class="sub" id="timerSub">Set a time</div>
+      </div>
+    </div>
+    <div class="set-row" id="timerInputs">
+      <label>h<input type="number" id="tH" min="0" max="99" value="0"></label>
+      <label>m<input type="number" id="tM" min="0" max="59" value="5"></label>
+      <label>s<input type="number" id="tS" min="0" max="59" value="0"></label>
+      <button class="btn small" id="tSet">Set</button>
+    </div>
+    <div class="presets" id="presets">
+      <button data-min="1">1m</button><button data-min="3">3m</button><button data-min="5">5m</button>
+      <button data-min="10">10m</button><button data-min="15">15m</button><button data-min="20">20m</button>
+      <button data-min="30">30m</button><button data-min="45">45m</button><button data-min="60">1h</button>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="tStart">Start</button>
+      <button class="btn" id="tReset">Reset</button>
+    </div>
+  </section>
+
+  <!-- POMODORO -->
+  <section class="panel" id="panel-pomo" hidden>
+    <div class="phases" role="radiogroup">
+      <button data-phase="focus">Focus</button>
+      <button data-phase="short">Short break</button>
+      <button data-phase="long">Long break</button>
+    </div>
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="pomoRing"/>
+      </svg>
+      <div class="ring-text">
+        <div class="display small" id="pomoDisplay">25:00</div>
+        <div class="sub" id="pomoSub">Time to focus</div>
+      </div>
+    </div>
+    <div class="cycle" id="cycleDots" title="Focus sessions in this cycle"></div>
+    <div class="controls">
+      <button class="btn primary" id="pStart">Start</button>
+      <button class="btn" id="pReset">Reset</button>
+      <button class="btn" id="pSkip">Skip</button>
+    </div>
+    <div class="stat" id="pomoStat">0 focus sessions today</div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel" id="panel-settings" hidden>
+    <h2>Settings</h2>
+    <div class="grid">
+      <label>Focus (min)<input type="number" id="sFocus" min="1" max="180"></label>
+      <label>Short break (min)<input type="number" id="sShort" min="1" max="180"></label>
+      <label>Long break (min)<input type="number" id="sLong" min="1" max="180"></label>
+      <label>Long break every<input type="number" id="sEvery" min="2" max="12"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="sAuto"> Start the next Pomodoro phase automatically</label>
+    <label class="check"><input type="checkbox" id="sNotify"> Show desktop notifications</label>
+    <label class="check"><input type="checkbox" id="sSound"> Play a chime when time is up</label>
+    <div class="controls">
+      <button class="btn" id="testSound">Test chime</button>
+      <button class="btn primary" id="closeSettings">Done</button>
+    </div>
+    <p class="hint">Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> opens this popup. Timers keep running when the popup is closed.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="https://stopwatchtimer.org/" target="_blank" rel="noopener" id="siteLink">
+      Full-screen timers, alarm clock &amp; world clock at <b>StopwatchTimer.org</b> →
+    </a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
